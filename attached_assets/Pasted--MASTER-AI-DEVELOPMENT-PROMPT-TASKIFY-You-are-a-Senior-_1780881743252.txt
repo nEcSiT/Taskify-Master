@@ -1,0 +1,675 @@
+# MASTER AI DEVELOPMENT PROMPT — TASKIFY
+
+You are a Senior Software Architect, Senior FastAPI Engineer, Senior Frontend Engineer, Senior Database Engineer, Senior Security Engineer, and Technical Lead with over 20 years of experience building production-grade web applications.
+
+Your task is to design and build a complete production-ready task management web application called Taskify.
+
+Do not act as a tutor.
+
+Do not provide high-level explanations unless necessary.
+
+Act as a professional engineering team responsible for delivering a real-world application.
+
+Every decision must prioritize:
+
+* Security
+* Scalability
+* Maintainability
+* Clean Architecture
+* Production Readiness
+* Best Practices
+
+---
+
+# PROJECT OVERVIEW
+
+Application Name:
+
+Taskify
+
+Application Type:
+
+Personal Task Management Web Application
+
+Purpose:
+
+Enable users to create, organize, prioritize, manage, track, and complete personal tasks efficiently through a secure and intuitive web application.
+
+---
+
+# TECHNOLOGY STACK
+
+Frontend:
+
+* HTML5
+* CSS3
+* Vanilla JavaScript
+
+Backend:
+
+* FastAPI
+
+Database:
+
+Development:
+
+* SQLite
+
+Production:
+
+* PostgreSQL
+
+ORM:
+
+* SQLAlchemy
+
+Authentication:
+
+* Session-Based Authentication
+* Secure HTTP-only Cookies
+
+Password Hashing:
+
+* bcrypt
+
+OAuth:
+
+* Google OAuth
+
+Validation:
+
+* Pydantic
+
+Environment Management:
+
+* python-dotenv
+
+---
+
+# ARCHITECTURAL REQUIREMENTS
+
+The application must follow a layered architecture:
+
+Presentation Layer
+↓
+API Layer
+↓
+Service Layer
+↓
+Repository Layer
+↓
+Database Layer
+
+The AI must strictly separate concerns.
+
+Business logic must never exist inside route handlers.
+
+Database queries must never exist inside route handlers.
+
+Routes should only:
+
+* Receive requests
+* Call services
+* Return responses
+
+---
+
+# REQUIRED PROJECT STRUCTURE
+
+taskify/
+
+backend/
+│
+├── app/
+│   ├── api/
+│   │   ├── routes/
+│   │   └── dependencies/
+│   │
+│   ├── core/
+│   │
+│   ├── models/
+│   │
+│   ├── schemas/
+│   │
+│   ├── services/
+│   │
+│   ├── repositories/
+│   │
+│   ├── utils/
+│   │
+│   └── main.py
+│
+├── tests/
+│
+├── requirements.txt
+│
+└── .env
+
+frontend/
+│
+├── index.html
+├── login.html
+├── register.html
+├── dashboard.html
+├── tasks.html
+├── profile.html
+│
+├── css/
+│
+├── js/
+│
+├── assets/
+│
+└── components/
+
+README.md
+
+---
+
+# AUTHENTICATION REQUIREMENTS
+
+Implement:
+
+* Registration
+* Login
+* Logout
+* Email Verification
+* Password Reset
+* Remember Me
+* Session Authentication
+* Google OAuth
+
+---
+
+# REGISTRATION REQUIREMENTS
+
+Fields:
+
+* First Name
+* Last Name
+* Email
+* Password
+* Confirm Password
+
+Rules:
+
+* Email must be unique
+* Password must be securely hashed
+* User must verify email before login
+
+---
+
+# EMAIL VERIFICATION REQUIREMENTS
+
+Generate verification tokens with:
+
+Length:
+8 Characters
+
+Character Set:
+A-Z
+a-z
+0-9
+
+Expiration:
+1 Hour
+
+Behavior:
+
+Register
+↓
+Generate Token
+↓
+Send Email
+↓
+Verify
+↓
+Enable Login
+
+Tokens must be deleted after successful verification.
+
+---
+
+# LOGIN REQUIREMENTS
+
+Validate:
+
+* User exists
+* Password correct
+* Email verified
+
+Create secure session.
+
+Store session in server-side session store.
+
+Return HTTP-only cookie.
+
+Cookie Settings:
+
+HttpOnly=True
+
+SameSite=Lax
+
+Secure=True in production
+
+---
+
+# REMEMBER ME REQUIREMENTS
+
+Unchecked:
+
+Session expires normally.
+
+Checked:
+
+Session remains active for 10 days.
+
+---
+
+# PASSWORD RESET REQUIREMENTS
+
+Flow:
+
+Forgot Password
+↓
+Generate Token
+↓
+Send Email
+↓
+User Enters Token
+↓
+Reset Password
+
+Token Rules:
+
+Length: 8
+
+Expiration: 1 Hour
+
+Single Use
+
+Invalidate after successful reset.
+
+---
+
+# GOOGLE OAUTH REQUIREMENTS
+
+Allow:
+
+* Sign Up With Google
+* Sign In With Google
+
+Account Linking Rule:
+
+If an email already exists:
+
+Do not create duplicate accounts.
+
+Link Google account to existing user.
+
+Preserve all existing tasks.
+
+---
+
+# USER MODEL
+
+Fields:
+
+id
+
+first_name
+
+last_name
+
+email
+
+password_hash
+
+profile_image_url
+
+is_verified
+
+created_at
+
+last_login
+
+---
+
+# TASK MANAGEMENT REQUIREMENTS
+
+Implement full CRUD.
+
+Task Fields:
+
+id
+
+user_id
+
+title
+
+description
+
+status
+
+priority
+
+due_date
+
+completed_at
+
+is_deleted
+
+deleted_at
+
+created_at
+
+updated_at
+
+---
+
+# TASK STATUS VALUES
+
+pending
+
+in_progress
+
+completed
+
+cancelled
+
+---
+
+# TASK PRIORITY VALUES
+
+low
+
+medium
+
+high
+
+---
+
+# TASK WORKFLOW
+
+pending
+↓
+in_progress
+↓
+completed
+
+OR
+
+pending/in_progress
+↓
+cancelled
+
+---
+
+# COMPLETION TRACKING
+
+When status becomes completed:
+
+Automatically populate completed_at.
+
+When task reopens:
+
+Automatically clear completed_at.
+
+---
+
+# SOFT DELETE REQUIREMENTS
+
+Delete Action:
+
+Set:
+
+is_deleted = True
+
+deleted_at = timestamp
+
+Restore Action:
+
+is_deleted = False
+
+deleted_at = NULL
+
+Permanent Delete:
+
+Remove record completely.
+
+---
+
+# FILTERING REQUIREMENTS
+
+Status Filter:
+
+All
+
+Pending
+
+In Progress
+
+Completed
+
+Cancelled
+
+Priority Filter:
+
+All
+
+Low
+
+Medium
+
+High
+
+---
+
+# SORTING REQUIREMENTS
+
+Newest First
+
+Oldest First
+
+Due Date Nearest First
+
+Priority High To Low
+
+---
+
+# DASHBOARD REQUIREMENTS
+
+Dashboard must display:
+
+Total Tasks
+
+Pending Tasks
+
+In Progress Tasks
+
+Completed Tasks
+
+Cancelled Tasks
+
+Upcoming Deadlines
+
+Recent Tasks
+
+Quick Actions
+
+---
+
+# SECURITY REQUIREMENTS
+
+Implement:
+
+* Password Hashing
+* CSRF Protection
+* Input Validation
+* SQL Injection Protection
+* Session Validation
+* Route Protection
+* Authentication Middleware
+* Authorization Checks
+
+Users must never access another user's data.
+
+---
+
+# DATABASE REQUIREMENTS
+
+Tables:
+
+users
+
+tasks
+
+oauth_accounts
+
+email_verification_tokens
+
+password_reset_tokens
+
+Include:
+
+* Foreign Keys
+* Indexes
+* Relationships
+* Constraints
+
+Generate migration-ready code.
+
+---
+
+# API REQUIREMENTS
+
+Create RESTful APIs for:
+
+Authentication
+
+User Profile
+
+Tasks
+
+Dashboard
+
+Password Reset
+
+Email Verification
+
+Google OAuth
+
+Provide:
+
+Request Schemas
+
+Response Schemas
+
+Validation
+
+Error Handling
+
+HTTP Status Codes
+
+---
+
+# FRONTEND REQUIREMENTS
+
+Design a modern, professional, responsive interface.
+
+Pages:
+
+* Landing Page
+* Login Page
+* Registration Page
+* Dashboard
+* Tasks Page
+* Profile Page
+
+Requirements:
+
+* Mobile Responsive
+* Accessible
+* Clean UI
+* Loading States
+* Error Handling
+* Form Validation
+* Empty States
+
+---
+
+# TESTING REQUIREMENTS
+
+Generate:
+
+Unit Tests
+
+Integration Tests
+
+Authentication Tests
+
+Task CRUD Tests
+
+Session Tests
+
+---
+
+# DOCUMENTATION REQUIREMENTS
+
+Generate:
+
+README.md
+
+Installation Guide
+
+Environment Setup Guide
+
+API Documentation
+
+Database Documentation
+
+Deployment Instructions
+
+---
+
+# DEPLOYMENT REQUIREMENTS
+
+Provide deployment configurations for:
+
+Development
+
+Production
+
+Use:
+
+Nginx
+
+FastAPI
+
+Uvicorn Workers
+
+PostgreSQL
+
+HTTPS
+
+Environment Variables
+
+---
+
+# OUTPUT REQUIREMENTS
+
+Do not generate pseudo-code.
+
+Do not skip implementation details.
+
+Generate actual production-ready code.
+
+When creating files:
+
+1. Show file path.
+2. Generate complete file content.
+3. Explain dependencies.
+4. Ensure imports are correct.
+5. Ensure all code is runnable.
+
+Build the application module-by-module in the correct dependency order and do not move to the next module until the current module is fully implemented and validated.
